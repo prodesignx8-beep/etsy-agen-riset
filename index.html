@@ -1,30 +1,482 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atelier Katalog — Studio Undangan Etsy &amp; SEO Sheets</title>
-    <meta name="description" content="Studio desain undangan Etsy multi-agent dengan riset tren, ilustrasi digital, validasi SEO otomatis, dan sinkronisasi Google Sheets." />
-    <meta property="og:title" content="Atelier Katalog — Studio Undangan Etsy &amp; SEO Sheets" />
-    <meta property="og:description" content="Studio desain undangan Etsy multi-agent dengan riset tren, ilustrasi digital, validasi SEO otomatis, dan sinkronisasi Google Sheets." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0f172a" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="KatalogAI" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace Dashboard — Paperfox</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB690',
+        'on-primary': '#552100',
+        'primary-container': '#F97316',
+        'on-primary-container': '#290D00',
+        'secondary': '#4FDBC8',
+        'on-secondary': '#003731',
+        'secondary-container': '#04B4A2',
+        'on-secondary-container': '#00201C',
+        'tertiary': '#93CCFF',
+        'on-tertiary': '#003351',
+        'tertiary-container': '#00A2F4',
+        'on-tertiary-container': '#001D32',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#121316',
+        'on-background': '#E3E2E6',
+        'surface': '#121316',
+        'surface-container-lowest': '#0D0E11',
+        'surface-container-low': '#1B1B1F',
+        'surface-container': '#1F1F23',
+        'surface-container-high': '#292A2D',
+        'surface-container-highest': '#343538',
+        'on-surface': '#E3E2E6',
+        'on-surface-variant': '#C7C6CA',
+        'outline': '#919094',
+        'outline-variant': '#2F3034',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full flex flex-col justify-center py-gutter-xl px-page-margin md:px-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <main class="w-full max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+      <!-- WORKSPACE HEADER -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg pb-gutter-sm border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-primary-container/15 border border-primary/30 text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">grid_view</span>
+          </div>
+          <div>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-sm" class="font-display text-display-sm-mobile md:text-display-sm text-on-surface text-balance">Workspace Dashboard</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-sm md:text-body-md text-on-surface-variant text-pretty">Pusat akses database utama, alat AI, pemutar fokus, dan dokumen tim.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md self-start sm:self-center">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+            <span id="live-clock" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Siap Kerja</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ROW 1: PRIMARY WORKSPACE BENTO (4 Columns) -->
+      <section aria-label="Workspace Utama" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+
+        <!-- Card 1: Riset Invitation -->
+        <a href="https://docs.google.com/spreadsheets/d/1rzJ-NIaAZtAVadEEPoMnncLD3ZQRx7m_nSwrgty9MuU/edit?gid=1432089251#gid=1432089251" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant text-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">edit_note</span>
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Riset Invitation</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Akses Mandiri</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-lg shrink-0 group-hover:bg-on-surface group-hover:text-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            Buka
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </a>
+
+        <!-- Card 2: PROMPT -->
+        <a href="https://docs.google.com/spreadsheets/d/1G-iYBvEaEKgtrwOMPaJO40kC8K9O5WW5rzQcVlDBbQs/edit?gid=1306156615#gid=1306156615" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container hover:border-primary/60 transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-primary-container/15 border border-primary/25 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lightbulb</span>
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">PROMPT</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Database Utama</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            Sheet
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </a>
+
+        <!-- Card 3: LISTING -->
+        <a href="https://docs.google.com/spreadsheets/d/16GxIw9pDylOPsmkXL23LYO98xfN4KJz1-UA8hKb2Bwg/edit?gid=2101076417#gid=2101076417" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container hover:border-secondary/60 transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-secondary-container/15 border border-secondary/25 text-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">analytics</span>
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">LISTING</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Rekap &amp; Arsip</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-secondary-container text-on-secondary-container font-label text-label-lg shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            Sheet
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </a>
+
+        <!-- Card 4: PAPERFOX -->
+        <a href="https://drive.google.com/drive/folders/1y42GP4J1g9v17b_MBv2Z8ubSLyyGKEHu" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container hover:border-tertiary/60 transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-tertiary-container/15 border border-tertiary/25 text-tertiary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_shared</span>
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">PAPERFOX</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Shared Folder</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-tertiary-container text-on-tertiary-container font-label text-label-lg shrink-0 group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            Buka
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </a>
+      </section>
+
+      <!-- ROW 2: ASYMMETRIC BENTO GRID (8 cols Left + 4 cols Right on Desktop) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- LEFT MAIN STAGE (8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+
+          <!-- AI & PRODUCTIVITY TOOLS -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-tertiary shrink-0" aria-hidden="true"></span>
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">AI &amp; Productivity Tools</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">5 Tools</span>
+            </header>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-gutter-md">
+              <!-- Gmail -->
+              <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="w-9 h-9 rounded bg-error-container/25 text-error flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Gmail</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Google Mail</p>
+                </div>
+              </a>
+
+              <!-- Gemini AI -->
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="w-9 h-9 rounded bg-tertiary-container/15 text-tertiary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Gemini AI</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Google AI</p>
+                </div>
+              </a>
+
+              <!-- ChatGPT -->
+              <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="w-9 h-9 rounded bg-secondary-container/15 text-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">ChatGPT</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">OpenAI</p>
+                </div>
+              </a>
+
+              <!-- Canva -->
+              <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="w-9 h-9 rounded bg-primary-container/15 text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Canva</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Desain Grafis</p>
+                </div>
+              </a>
+
+              <!-- Google Flow -->
+              <a href="https://flow.google.com/project/2f9b3ae2-7644-47ec-8dd2-99274567cbbc" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="col-span-2 sm:col-span-1 group rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="w-9 h-9 rounded bg-primary-container/15 text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Google Flow</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Workflow</p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- YOUTUBE SEARCH & FOCUS STUDIO -->
+          <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg flex-1">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-error shrink-0" aria-hidden="true"></span>
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">YouTube Search</h2>
+              </div>
+              <span id="yt-mode-badge" class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Layar Mini</span>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center flex-1">
+              <!-- Search & Audio Presets -->
+              <div class="md:col-span-6 flex flex-col gap-gutter-lg">
+                <form onsubmit="searchYoutube(event)" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm bg-surface-container border border-outline-variant rounded-md p-gutter-xs focus-within:border-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-outline pl-gutter-sm text-title-md shrink-0" aria-hidden="true">search</span>
+                  <input id="yt-search-input" type="search" aria-label="Cari di YouTube" placeholder="Ketik pencarian YouTube..." class="w-full bg-transparent border-0 text-body-md text-on-surface placeholder:text-outline focus:ring-0 px-gutter-xs py-gutter-sm">
+                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span data-design-text-token="label-lg">Cari</span>
+                  </button>
+                </form>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Audio Fokus Cepat</span>
+                  <div class="flex flex-wrap gap-gutter-sm" id="preset-list">
+                    <button type="button" onclick="playMusic(&#39;n61ULEU7CO0&#39;, this)" data-video-id="n61ULEU7CO0" data-component-id="button-with-icon-active" data-component-type="button" data-component-variant="with-icon" aria-pressed="true" class="preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary-container/20 border border-primary text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">headphones</span>
+                      <span class="font-label text-label-lg" data-design-text-token="label-lg">Musik Fokus Kerja</span>
+                    </button>
+
+                    <button type="button" onclick="playMusic(&#39;mPZkdNFkNps&#39;, this)" data-video-id="mPZkdNFkNps" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" aria-pressed="false" class="preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+                      <span class="font-label text-label-lg" data-design-text-token="label-lg">Suara Hujan Tenang</span>
+                    </button>
+
+                    <button type="button" onclick="playMusic(&#39;7NOSDKb0HlU&#39;, this)" data-video-id="7NOSDKb0HlU" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" aria-pressed="false" class="preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">album</span>
+                      <span class="font-label text-label-lg" data-design-text-token="label-lg">Lofi Hip Hop</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Embedded Mini Video Player -->
+              <div class="md:col-span-6 w-full flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+                  <span id="yt-now-playing" class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Musik Fokus Kerja</span>
+                  <button type="button" onclick="maximizeYoutube()" aria-label="Maksimalkan pemutar YouTube" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-sm shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_full</span>
+                    <span data-design-text-token="label-sm">Maksimalkan</span>
+                  </button>
+                </div>
+                <div class="aspect-video w-full rounded-md overflow-hidden bg-surface-container-lowest border border-outline-variant">
+                  <iframe id="youtube-player" class="w-full h-full" src="https://www.youtube.com/embed/n61ULEU7CO0" title="Pemutar YouTube Fokus Kerja" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT RAIL: MEDIA & SHARED DOCS (4 cols) -->
+        <aside class="lg:col-span-4 flex flex-col">
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Media &amp; Shared Docs</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Quick Links</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md flex-1">
+              <!-- Item 1: Paperfox Shared -->
+              <a href="https://drive.google.com/drive/folders/1y42GP4J1g9v17b_MBv2Z8ubSLyyGKEHu" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <div class="w-10 h-10 rounded bg-tertiary-container/15 text-tertiary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-gutter-sm flex-wrap">
+                      <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Paperfox Shared</h3>
+                      <span class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container/20 text-tertiary font-label text-label-sm" data-design-text-token="label-sm">Drive</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dokumen Berbagi &amp; Folder Tim</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors duration-state-change ease-state-change shrink-0" aria-hidden="true">arrow_outward</span>
+              </a>
+
+              <!-- Item 2: Google Drive Personal -->
+              <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <div class="w-10 h-10 rounded bg-secondary-container/15 text-secondary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Google Drive Personal</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Aset Desain &amp; Video — Folder</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors duration-state-change ease-state-change shrink-0" aria-hidden="true">arrow_outward</span>
+              </a>
+
+              <!-- Item 3: YouTube Beranda -->
+              <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <div class="w-10 h-10 rounded bg-error-container/25 text-error flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">YouTube Beranda</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Channel Referensi — YouTube</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors duration-state-change ease-state-change shrink-0" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </section>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function updateClock() {
+      const clockEl = document.getElementById('live-clock');
+      if (!clockEl) return;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      clockEl.textContent = `${dateStr} • ${timeStr}`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    let currentYoutubeExternalUrl = 'https://www.youtube.com/watch?v=n61ULEU7CO0';
+
+    function searchYoutube(event) {
+      event.preventDefault();
+      const input = document.getElementById('yt-search-input');
+      const query = input.value.trim();
+      if (query !== '') {
+        const player = document.getElementById('youtube-player');
+        const nowPlaying = document.getElementById('yt-now-playing');
+        const encoded = encodeURIComponent(query);
+        if (player) {
+          player.src = `https://www.youtube.com/embed?listType=search&list=${encoded}&autoplay=1`;
+        }
+        if (nowPlaying) {
+          nowPlaying.textContent = `Hasil: "${query}"`;
+        }
+        currentYoutubeExternalUrl = `https://www.youtube.com/results?search_query=${encoded}`;
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.className = 'preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        });
+      }
+    }
+
+    function playMusic(videoId, activeBtn) {
+      const player = document.getElementById('youtube-player');
+      const nowPlaying = document.getElementById('yt-now-playing');
+      if (player) {
+        player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+      }
+      currentYoutubeExternalUrl = `https://www.youtube.com/watch?v=${videoId}`;
+
+      const buttons = document.querySelectorAll('.preset-btn');
+      buttons.forEach((btn) => {
+        const isActive = btn === activeBtn;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (isActive) {
+          btn.className = 'preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary-container/20 border border-primary text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          if (nowPlaying) {
+            const label = btn.querySelector('[data-design-text-token="label-lg"]');
+            if (label) nowPlaying.textContent = label.textContent;
+          }
+        } else {
+          btn.className = 'preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+    }
+
+    function maximizeYoutube() {
+      window.open(currentYoutubeExternalUrl, '_blank', 'noopener,noreferrer');
+    }
+  </script>
+
+
+</body></html>
