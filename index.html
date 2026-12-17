@@ -185,6 +185,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="dot-gemini" class="inline-block w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
             <span data-design-text-token="label-sm">Gemini API</span>
           </span>
+          <span id="status-badge-etsy" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm">
+            <span id="dot-etsy" class="inline-block w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Etsy API (Opsional)</span>
+          </span>
           <span id="status-badge-sheets" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm">
             <span id="dot-sheets" class="inline-block w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
             <span data-design-text-token="label-sm">Google Sheets</span>
@@ -199,12 +203,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Collapsible Connection Settings Panel (localStorage) -->
       <div id="settings-panel" class="border-t border-light-outline-variant bg-light-surface-container-low">
         <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
-          <div class="md:col-span-5">
+          <div class="md:col-span-3">
             <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Gemini API Key</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Gemini API Key (AQ. / AIza.)</span>
               <div class="relative flex items-center">
                 <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md" aria-hidden="true">key</span>
-                <input id="input-gemini-key" type="password" placeholder="AIzaSy..." autocomplete="off" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-10 py-gutter-sm font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <input id="input-gemini-key" type="password" placeholder="AQ.Ab8... atau AIzaSy..." autocomplete="off" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-10 py-gutter-sm font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
                 <button id="btn-toggle-key-vis" type="button" aria-label="Tampilkan API Key" class="absolute right-2.5 text-light-on-surface-variant hover:text-light-on-surface">
                   <span id="icon-key-vis" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
                 </button>
@@ -212,9 +216,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
           </div>
 
-          <div class="md:col-span-5">
+          <div class="md:col-span-2">
+            <label for="select-gemini-mode" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Endpoint Gemini</span>
+              <select id="select-gemini-mode" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="auto">Auto (AQ. &amp; AIza.)</option>
+                <option value="studio">AI Studio</option>
+                <option value="vertex">Vertex Express</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="md:col-span-3">
             <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Google Apps Script Web App URL</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Etsy API Key (Opsional)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md" aria-hidden="true">storefront</span>
+                <input id="input-etsy-key" type="password" placeholder="keystring:shared_secret" autocomplete="off" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </label>
+          </div>
+
+          <div class="md:col-span-3">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Google Apps Script URL</span>
               <div class="relative flex items-center">
                 <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md" aria-hidden="true">link</span>
                 <input id="input-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
@@ -222,8 +247,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
           </div>
 
-          <div class="md:col-span-2 flex items-center gap-gutter-sm">
-            <button id="btn-save-settings" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <div class="md:col-span-1 flex items-center gap-gutter-sm">
+            <button id="btn-save-settings" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
               <span data-design-text-token="label-lg">Simpan</span>
             </button>
@@ -461,11 +486,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // -----------------------------------------------------------------------
       const STORAGE_KEYS = {
         geminiKey: 'etsy_ai_gemini_key',
+        geminiMode: 'etsy_ai_gemini_mode',
+        etsyKey: 'etsy_ai_etsy_key',
         gasUrl: 'etsy_ai_gas_url'
       };
 
       const state = {
         geminiKey: '',
+        geminiMode: 'auto',
+        etsyKey: '',
         gasUrl: '',
         category: 'Birthday Invitation',
         aspectRatio: '5:7',
@@ -501,11 +530,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         settingsPanel: document.getElementById('settings-panel'),
         btnToggleSettings: document.getElementById('btn-toggle-settings'),
         inputGeminiKey: document.getElementById('input-gemini-key'),
+        selectGeminiMode: document.getElementById('select-gemini-mode'),
+        inputEtsyKey: document.getElementById('input-etsy-key'),
         inputGasUrl: document.getElementById('input-gas-url'),
         btnToggleKeyVis: document.getElementById('btn-toggle-key-vis'),
         iconKeyVis: document.getElementById('icon-key-vis'),
         btnSaveSettings: document.getElementById('btn-save-settings'),
         dotGemini: document.getElementById('dot-gemini'),
+        dotEtsy: document.getElementById('dot-etsy'),
         dotSheets: document.getElementById('dot-sheets'),
 
         globalToast: document.getElementById('global-toast'),
@@ -561,6 +593,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function updateConnectionDots() {
         el.dotGemini.className = 'inline-block w-2 h-2 rounded-full ' + (state.geminiKey ? 'bg-success' : 'bg-warning');
+        el.dotEtsy.className = 'inline-block w-2 h-2 rounded-full ' + (state.etsyKey ? 'bg-success' : 'bg-light-outline');
         el.dotSheets.className = 'inline-block w-2 h-2 rounded-full ' + (state.gasUrl ? 'bg-success' : 'bg-warning');
       }
 
@@ -598,45 +631,80 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       // -----------------------------------------------------------------------
-      // Gemini API Helpers
+      // Gemini API Helpers (Mendukung Key AQ. & AIza. - Free Tier & Vertex Express)
       // -----------------------------------------------------------------------
-      async function callGeminiText(prompt, options) {
-        if (!state.geminiKey) {
-          throw new Error('Masukkan dan simpan Gemini API Key terlebih dahulu di Pengaturan Koneksi.');
-        }
+      function buildGeminiEndpoints(model, action) {
+        const key = encodeURIComponent(state.geminiKey);
+        const studioUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':' + action + '?key=' + key;
+        const vertexUrl = 'https://aiplatform.googleapis.com/v1beta1/publishers/google/models/' + model + ':' + action + '?key=' + key;
 
-        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.geminiKey);
-        const body = {
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: (options && options.temperature !== undefined) ? options.temperature : 0.7
-          }
-        };
+        if (state.geminiMode === 'vertex') return [vertexUrl];
+        if (state.geminiMode === 'studio') return [studioUrl];
+        // Auto mode: coba AI Studio dulu; jika 401/403 dan key berawalan AQ., otomatis fallback ke Vertex Express
+        return state.geminiKey.startsWith('AQ.') ? [studioUrl, vertexUrl] : [studioUrl];
+      }
 
-        if (options && options.useSearch) {
-          body.tools = [{ google_search: {} }];
-        }
-        if (options && options.responseMimeType) {
-          body.generationConfig.responseMimeType = options.responseMimeType;
-        }
-
-        const res = await fetch(endpoint, {
+      async function postGeminiEndpoint(url, body) {
+        const res = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': state.geminiKey
+          },
           body: JSON.stringify(body)
         });
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, status: res.status, data };
+      }
 
-        const data = await res.json();
-        if (!res.ok) {
-          const msg = (data && data.error && data.error.message) ? data.error.message : 'Gagal menghubungi Gemini API.';
-          throw new Error(msg);
+      async function callGeminiText(prompt, options) {
+        if (!state.geminiKey) {
+          throw new Error('Masukkan dan simpan Gemini API Key (AQ... atau AIza...) di Pengaturan Koneksi.');
         }
 
-        const candidate = data.candidates && data.candidates[0];
-        const parts = candidate && candidate.content && candidate.content.parts ? candidate.content.parts : [];
-        const text = parts.map(p => p.text || '').join('\n').trim();
-        const groundingChunks = (candidate && candidate.groundingMetadata && candidate.groundingMetadata.groundingChunks) || [];
-        return { text, groundingChunks };
+        const endpoints = buildGeminiEndpoints('gemini-2.5-flash', 'generateContent');
+        const makeBody = (allowSearch) => {
+          const b = {
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: (options && options.temperature !== undefined) ? options.temperature : 0.7
+            }
+          };
+          if (allowSearch && options && options.useSearch) {
+            b.tools = [{ google_search: {} }];
+          }
+          if (options && options.responseMimeType) {
+            b.generationConfig.responseMimeType = options.responseMimeType;
+          }
+          return b;
+        };
+
+        let lastError = 'Gagal menghubungi Gemini API.';
+        for (let i = 0; i < endpoints.length; i++) {
+          const url = endpoints[i];
+          let resp = await postGeminiEndpoint(url, makeBody(true));
+
+          // Jika google_search tidak didukung pada endpoint/tier tertentu (400), ulangi tanpa google_search
+          if (!resp.ok && resp.status === 400 && options && options.useSearch) {
+            resp = await postGeminiEndpoint(url, makeBody(false));
+          }
+
+          if (resp.ok) {
+            const candidate = resp.data.candidates && resp.data.candidates[0];
+            const parts = candidate && candidate.content && candidate.content.parts ? candidate.content.parts : [];
+            const text = parts.map(p => p.text || '').join('\n').trim();
+            const groundingChunks = (candidate && candidate.groundingMetadata && candidate.groundingMetadata.groundingChunks) || [];
+            return { text, groundingChunks };
+          }
+
+          lastError = (resp.data && resp.data.error && resp.data.error.message) || ('HTTP ' + resp.status);
+          // Jika 401/403 di endpoint pertama, lanjut coba endpoint berikutnya (Vertex Express untuk key AQ.)
+          if (resp.status !== 401 && resp.status !== 403) {
+            break;
+          }
+        }
+
+        throw new Error(lastError);
       }
 
       function parseJsonFromText(raw) {
@@ -680,56 +748,85 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         const imagenAspect = ratio === '9:16' ? '9:16' : '3:4';
-        const fullPrompt = visualPrompt + '. High-resolution printable digital invitation template background & border artwork, clean central copy space, zero trademarked characters, no watermarks, studio flat-lay or crisp full-bleed card design.';
+        const fullPrompt = visualPrompt + '. High-resolution printable digital invitation template background & border artwork, clean central copy space, zero trademarked characters, no watermarks, crisp full-bleed card design.';
 
-        // Primary: Imagen 3
-        try {
-          const imagenUrl = 'https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=' + encodeURIComponent(state.geminiKey);
-          const res = await fetch(imagenUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              instances: [{ prompt: fullPrompt }],
-              parameters: { sampleCount: 1, aspectRatio: imagenAspect }
-            })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            const b64 = data && data.predictions && data.predictions[0] && data.predictions[0].bytesBase64Encoded;
-            if (b64) {
-              return await normalizeImageToRatio('data:image/png;base64,' + b64, ratio);
+        // 1. Free-tier friendly: Gemini Flash Image models
+        const flashImageModels = ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation'];
+        let lastErr = '';
+
+        for (let m = 0; m < flashImageModels.length; m++) {
+          const endpoints = buildGeminiEndpoints(flashImageModels[m], 'generateContent');
+          for (let e = 0; e < endpoints.length; e++) {
+            try {
+              const resp = await postGeminiEndpoint(endpoints[e], {
+                contents: [{ role: 'user', parts: [{ text: 'Generate a vertical ' + ratio + ' invitation card design: ' + fullPrompt }] }],
+                generationConfig: { responseModalities: ['IMAGE'] }
+              });
+              if (resp.ok) {
+                const parts = (resp.data.candidates && resp.data.candidates[0] && resp.data.candidates[0].content && resp.data.candidates[0].content.parts) || [];
+                const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+                if (imgPart) {
+                  const mime = imgPart.inlineData.mimeType || 'image/png';
+                  return await normalizeImageToRatio('data:' + mime + ';base64,' + imgPart.inlineData.data, ratio);
+                }
+              } else {
+                lastErr = (resp.data && resp.data.error && resp.data.error.message) || ('HTTP ' + resp.status);
+              }
+            } catch (err) {
+              lastErr = err.message;
             }
           }
-        } catch (err) {
-          // Fall through to Gemini native image generation
         }
 
-        // Fallback: Gemini 2.5 Flash Image
-        const geminiImgUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=' + encodeURIComponent(state.geminiKey);
-        const res2 = await fetch(geminiImgUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: 'Generate a vertical ' + ratio + ' invitation card design: ' + fullPrompt }] }],
-            generationConfig: { responseModalities: ['IMAGE'] }
-          })
-        });
-        const data2 = await res2.json();
-        if (!res2.ok) {
-          const msg = (data2 && data2.error && data2.error.message) ? data2.error.message : 'Gagal membuat gambar.';
-          throw new Error(msg);
+        // 2. Fallback: Imagen 3 (jika akun mendukung Imagen)
+        const imagenEndpoints = buildGeminiEndpoints('imagen-3.0-generate-002', 'predict');
+        for (let e = 0; e < imagenEndpoints.length; e++) {
+          try {
+            const resp = await postGeminiEndpoint(imagenEndpoints[e], {
+              instances: [{ prompt: fullPrompt }],
+              parameters: { sampleCount: 1, aspectRatio: imagenAspect }
+            });
+            if (resp.ok) {
+              const b64 = resp.data && resp.data.predictions && resp.data.predictions[0] && resp.data.predictions[0].bytesBase64Encoded;
+              if (b64) {
+                return await normalizeImageToRatio('data:image/png;base64,' + b64, ratio);
+              }
+            }
+          } catch (err) {
+            // ignore
+          }
         }
-        const parts2 = (data2.candidates && data2.candidates[0] && data2.candidates[0].content && data2.candidates[0].content.parts) || [];
-        const imgPart = parts2.find(p => p.inlineData && p.inlineData.data);
-        if (!imgPart) {
-          throw new Error('Model tidak mengembalikan data gambar.');
-        }
-        const mime = imgPart.inlineData.mimeType || 'image/png';
-        return await normalizeImageToRatio('data:' + mime + ';base64,' + imgPart.inlineData.data, ratio);
+
+        throw new Error(lastErr || 'Model generasi gambar tidak tersedia pada kuota/key Gemini ini.');
       }
 
       // -----------------------------------------------------------------------
-      // Agent 1: Etsy Trend Researcher (Search Grounding + Copyright Filter)
+      // Opsional: Etsy Open API v3 via Proxy Code.gs
+      // -----------------------------------------------------------------------
+      async function fetchEtsyLiveListings(category) {
+        if (!state.etsyKey || !state.gasUrl) return null;
+        try {
+          const res = await fetch(state.gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'searchEtsy',
+              etsyApiKey: state.etsyKey,
+              keywords: category + ' digital'
+            })
+          });
+          const data = await res.json();
+          if (data && data.status === 'success' && Array.isArray(data.listings)) {
+            return data.listings;
+          }
+        } catch (err) {
+          // Abaikan dan lanjut dengan Google Search Grounding saja
+        }
+        return null;
+      }
+
+      // -----------------------------------------------------------------------
+      // Agent 1: Etsy Trend Researcher (Search Grounding / Etsy API + Copyright Filter)
       // -----------------------------------------------------------------------
       async function runAgent1() {
         const category = getActiveCategory();
@@ -737,9 +834,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setButtonLoading(el.btnRunAgent1, true, 'Meriset Tren Etsy...');
 
         try {
+          let etsyContext = '';
+          const liveListings = await fetchEtsyLiveListings(category);
+          if (liveListings && liveListings.length > 0) {
+            etsyContext = '\nData Listing Aktif langsung dari Etsy Open API v3:\n' +
+              liveListings.slice(0, 8).map((item, idx) =>
+                (idx + 1) + '. Title: "' + item.title + '" | Tags: ' + (item.tags || []).slice(0, 6).join(', ')
+              ).join('\n');
+          }
+
           const prompt1 = [
             'Kamu adalah Agent 1: Etsy Trend Researcher.',
-            'Gunakan Google Search untuk meriset tren desain undangan digital yang sedang laris di Etsy pada tahun ini untuk kategori: "' + category + '".',
+            'Gunakan Google Search' + (etsyContext ? ' dan data listing Etsy aktif di bawah ini' : '') + ' untuk meriset tren desain undangan digital yang sedang laris di Etsy pada tahun ini untuk kategori: "' + category + '".',
+            etsyContext,
             'ATURAN FILTER HAK CIPTA KETAT (WAJIB):',
             '- Saring dan BUANG semua tren, tema, atau kata kunci yang mengandung merek dagang terdaftar (trademark), karakter kartun/anime/film berhak cipta (misalnya Disney, Marvel, Barbie, Sanrio, Pokemon, Harry Potter, dll), nama artis/band, atau IP berlisensi.',
             '- Hanya tampilkan tren estetika, palet warna, tipografi, dan motif umum yang 100% aman dari pelanggaran hak cipta di Etsy.',
@@ -749,7 +856,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const result = await callGeminiText(prompt1, { useSearch: true, temperature: 0.4 });
           state.trendSummary = result.text;
 
-          el.agent1CategoryPill.textContent = category;
+          el.agent1CategoryPill.textContent = category + (liveListings ? ' • Etsy API Aktif' : '');
           el.agent1Summary.textContent = result.text;
           el.agent1Output.hidden = false;
 
@@ -1099,8 +1206,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // -----------------------------------------------------------------------
       function init() {
         state.geminiKey = safeReadStorage(STORAGE_KEYS.geminiKey);
+        state.geminiMode = safeReadStorage(STORAGE_KEYS.geminiMode) || 'auto';
+        state.etsyKey = safeReadStorage(STORAGE_KEYS.etsyKey);
         state.gasUrl = safeReadStorage(STORAGE_KEYS.gasUrl);
         el.inputGeminiKey.value = state.geminiKey;
+        el.selectGeminiMode.value = state.geminiMode;
+        el.inputEtsyKey.value = state.etsyKey;
         el.inputGasUrl.value = state.gasUrl;
         updateConnectionDots();
 
@@ -1116,8 +1227,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         el.btnSaveSettings.addEventListener('click', () => {
           state.geminiKey = (el.inputGeminiKey.value || '').trim();
+          state.geminiMode = el.selectGeminiMode.value || 'auto';
+          state.etsyKey = (el.inputEtsyKey.value || '').trim();
           state.gasUrl = (el.inputGasUrl.value || '').trim();
           safeWriteStorage(STORAGE_KEYS.geminiKey, state.geminiKey);
+          safeWriteStorage(STORAGE_KEYS.geminiMode, state.geminiMode);
+          safeWriteStorage(STORAGE_KEYS.etsyKey, state.etsyKey);
           safeWriteStorage(STORAGE_KEYS.gasUrl, state.gasUrl);
           updateConnectionDots();
           showToast('Pengaturan koneksi disimpan ke localStorage.', 'success');
