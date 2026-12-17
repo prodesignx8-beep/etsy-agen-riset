@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="id" class="dark"><head>
+<!DOCTYPE html><html lang="id"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Workspace Dashboard — Paperfox</title>
+  <title>Etsy Invitation AI Studio — Multi-Agent &amp; Google Sheets</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -10,83 +10,134 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#FFB690',
-        'on-primary': '#552100',
-        'primary-container': '#F97316',
-        'on-primary-container': '#290D00',
-        'secondary': '#4FDBC8',
-        'on-secondary': '#003731',
-        'secondary-container': '#04B4A2',
-        'on-secondary-container': '#00201C',
-        'tertiary': '#93CCFF',
-        'on-tertiary': '#003351',
-        'tertiary-container': '#00A2F4',
-        'on-tertiary-container': '#001D32',
-        'error': '#FFB4AB',
-        'on-error': '#690005',
-        'error-container': '#93000A',
-        'on-error-container': '#FFDAD6',
-        'background': '#121316',
-        'on-background': '#E3E2E6',
-        'surface': '#121316',
-        'surface-container-lowest': '#0D0E11',
-        'surface-container-low': '#1B1B1F',
-        'surface-container': '#1F1F23',
-        'surface-container-high': '#292A2D',
-        'surface-container-highest': '#343538',
-        'on-surface': '#E3E2E6',
-        'on-surface-variant': '#C7C6CA',
-        'outline': '#919094',
-        'outline-variant': '#2F3034',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DC',
+        'on-success-container': '#0B3D1E',
+        'warning': '#8C5400',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE2B8',
+        'on-warning-container': '#4D2C00',
+        'light-primary': '#882D09',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A84420',
+        'light-on-primary-container': '#FFD8CC',
+        'light-secondary': '#86513F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFB9A2',
+        'light-on-secondary-container': '#7A4736',
+        'light-tertiary': '#005271',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006B93',
+        'light-on-tertiary-container': '#C1E6FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EAD6D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FEE9E4',
+        'light-surface-container-high': '#F8E4DE',
+        'light-surface-container-highest': '#F3DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FBDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8A726A',
+        'light-outline-variant': '#DDC0B7',
+        'light-inverse-surface': '#3A2E2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#A84420',
+        'dark-on-primary-container': '#FFD8CC',
+        'dark-secondary': '#FCB6A0',
+        'dark-on-secondary': '#4F2415',
+        'dark-secondary-container': '#6D3C2C',
+        'dark-on-secondary-container': '#ECA893',
+        'dark-tertiary': '#84CFFC',
+        'dark-on-tertiary': '#00344A',
+        'dark-tertiary-container': '#006B93',
+        'dark-on-tertiary-container': '#C1E6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F3DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#433633',
+        'dark-surface-container-lowest': '#150C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332724',
+        'dark-surface-container-highest': '#3E322E',
+        'dark-on-surface': '#F3DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DDC0B7',
+        'dark-outline': '#A58B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#F3DED8',
+        'dark-inverse-on-surface': '#3A2E2A',
+        'dark-inverse-primary': '#A13F1B',
       },
       borderRadius: {
-        'sm': '6px',
+        'sm': '4px',
         'DEFAULT': '8px',
         'md': '12px',
         'lg': '16px',
-        'xl': '20px',
+        'xl': '24px',
         'full': '9999px',
       },
       spacing: {
         'gutter-xs': '4px',
         'gutter-sm': '8px',
-        'gutter-md': '12px',
-        'gutter-lg': '16px',
-        'gutter-xl': '24px',
-        'section': '32px',
-        'page-margin': '20px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Space Grotesk"', 'sans-serif'],
-        'headline': ['"Space Grotesk"', 'sans-serif'],
-        'title': ['"Inter"', 'sans-serif'],
-        'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
-        'mono': ['"JetBrains Mono"', 'monospace'],
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
       },
       fontSize: {
-        'display-sm': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-sm-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
       },
       transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '240ms',
+        'state-change': '120ms',
+        'surface-enter': '220ms',
       },
       transitionDelay: {
         'state-change': '0ms',
         'surface-enter': '0ms',
       },
       transitionTimingFunction: {
-        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'state-change': 'ease-out',
         'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
       },
     },
@@ -94,12 +145,12 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    .material-symbols-outlined {
       display: inline-block;
       width: 1em;
       height: 1em;
@@ -113,369 +164,1002 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
 </head>
-<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-  <div class="min-h-[1024px] w-full flex flex-col justify-center py-gutter-xl px-page-margin md:px-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <main class="w-full max-w-7xl mx-auto flex flex-col gap-gutter-xl">
-
-      <!-- WORKSPACE HEADER -->
-      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg pb-gutter-sm border-b border-outline-variant">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Studio Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <div class="w-10 h-10 rounded-md bg-primary-container/15 border border-primary/30 text-primary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">grid_view</span>
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">palette</span>
           </div>
           <div>
-            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-sm" class="font-display text-display-sm-mobile md:text-display-sm text-on-surface text-balance">Workspace Dashboard</h1>
-            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-sm md:text-body-md text-on-surface-variant text-pretty">Pusat akses database utama, alat AI, pemutar fokus, dan dokumen tim.</p>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Etsy Invitation AI Studio</h1>
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">4 Karyawan AI: Riset Tren, Konsep Gaya, Ilustrasi &amp; Sinkronisasi Google Sheets</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-gutter-md self-start sm:self-center">
-          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant">
-            <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
-            <span id="live-clock" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Siap Kerja</span>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span id="status-badge-gemini" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm">
+            <span id="dot-gemini" class="inline-block w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Gemini API</span>
+          </span>
+          <span id="status-badge-sheets" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm">
+            <span id="dot-sheets" class="inline-block w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Google Sheets</span>
+          </span>
+          <button id="btn-toggle-settings" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">Pengaturan Koneksi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Connection Settings Panel (localStorage) -->
+      <div id="settings-panel" class="border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <div class="md:col-span-5">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Gemini API Key</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md" aria-hidden="true">key</span>
+                <input id="input-gemini-key" type="password" placeholder="AIzaSy..." autocomplete="off" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-10 py-gutter-sm font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <button id="btn-toggle-key-vis" type="button" aria-label="Tampilkan API Key" class="absolute right-2.5 text-light-on-surface-variant hover:text-light-on-surface">
+                  <span id="icon-key-vis" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+          </div>
+
+          <div class="md:col-span-5">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Google Apps Script Web App URL</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md" aria-hidden="true">link</span>
+                <input id="input-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </label>
+          </div>
+
+          <div class="md:col-span-2 flex items-center gap-gutter-sm">
+            <button id="btn-save-settings" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg">Simpan</span>
+            </button>
           </div>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <!-- ROW 1: PRIMARY WORKSPACE BENTO (4 Columns) -->
-      <section aria-label="Workspace Utama" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+    <!-- Main 4-Agent Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
 
-        <!-- Card 1: Riset Invitation -->
-        <a href="https://docs.google.com/spreadsheets/d/1rzJ-NIaAZtAVadEEPoMnncLD3ZQRx7m_nSwrgty9MuU/edit?gid=1432089251#gid=1432089251" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <div class="flex items-center gap-gutter-md min-w-0">
-            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant text-on-surface flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">edit_note</span>
-            </div>
-            <div class="min-w-0">
-              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Riset Invitation</h2>
-              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Akses Mandiri</p>
-            </div>
+      <!-- Global Alert / Toast Banner -->
+      <div id="global-toast" hidden role="alert" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md bg-light-surface-container-lowest">
+        <div class="flex items-center gap-gutter-sm">
+          <span id="toast-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">info</span>
+          <p id="toast-message" class="text-body-md text-light-on-surface" data-design-text-token="body-md"></p>
+        </div>
+        <button id="btn-close-toast" type="button" aria-label="Tutup notifikasi" class="text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Workflow Stepper Summary -->
+      <nav aria-label="Alur Kerja 4 Karyawan AI" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div id="step-pill-1" class="rounded-md border border-light-primary bg-light-surface-container-lowest p-gutter-md flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-mono-md shrink-0">1</span>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Trend Researcher</p>
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Riset &amp; Filter IP</p>
           </div>
-          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-lg shrink-0 group-hover:bg-on-surface group-hover:text-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-            Buka
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-          </span>
-        </a>
-
-        <!-- Card 2: PROMPT -->
-        <a href="https://docs.google.com/spreadsheets/d/1G-iYBvEaEKgtrwOMPaJO40kC8K9O5WW5rzQcVlDBbQs/edit?gid=1306156615#gid=1306156615" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container hover:border-primary/60 transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <div class="flex items-center gap-gutter-md min-w-0">
-            <div class="w-11 h-11 rounded-md bg-primary-container/15 border border-primary/25 text-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lightbulb</span>
-            </div>
-            <div class="min-w-0">
-              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">PROMPT</h2>
-              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Database Utama</p>
-            </div>
+        </div>
+        <div id="step-pill-2" class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-light-surface-container-highest text-light-on-surface flex items-center justify-center font-mono text-mono-md shrink-0">2</span>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Art Director</p>
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">3 Konsep Gaya</p>
           </div>
-          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-            Sheet
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-          </span>
-        </a>
-
-        <!-- Card 3: LISTING -->
-        <a href="https://docs.google.com/spreadsheets/d/16GxIw9pDylOPsmkXL23LYO98xfN4KJz1-UA8hKb2Bwg/edit?gid=2101076417#gid=2101076417" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container hover:border-secondary/60 transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-          <div class="flex items-center gap-gutter-md min-w-0">
-            <div class="w-11 h-11 rounded-md bg-secondary-container/15 border border-secondary/25 text-secondary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">analytics</span>
-            </div>
-            <div class="min-w-0">
-              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">LISTING</h2>
-              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Rekap &amp; Arsip</p>
-            </div>
+        </div>
+        <div id="step-pill-3" class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-light-surface-container-highest text-light-on-surface flex items-center justify-center font-mono text-mono-md shrink-0">3</span>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Senior Illustrator</p>
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Visual 5:7 / 9:16</p>
           </div>
-          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-secondary-container text-on-secondary-container font-label text-label-lg shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-            Sheet
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-          </span>
-        </a>
-
-        <!-- Card 4: PAPERFOX -->
-        <a href="https://drive.google.com/drive/folders/1y42GP4J1g9v17b_MBv2Z8ubSLyyGKEHu" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container hover:border-tertiary/60 transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
-          <div class="flex items-center gap-gutter-md min-w-0">
-            <div class="w-11 h-11 rounded-md bg-tertiary-container/15 border border-tertiary/25 text-tertiary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_shared</span>
-            </div>
-            <div class="min-w-0">
-              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">PAPERFOX</h2>
-              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Shared Folder</p>
-            </div>
+        </div>
+        <div id="step-pill-4" class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-light-surface-container-highest text-light-on-surface flex items-center justify-center font-mono text-mono-md shrink-0">4</span>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Etsy SEO Specialist</p>
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Listing &amp; Sheets</p>
           </div>
-          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-tertiary-container text-on-tertiary-container font-label text-label-lg shrink-0 group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-            Buka
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-          </span>
-        </a>
+        </div>
+      </nav>
+
+      <!-- AGENT 1: ETSY TREND RESEARCHER -->
+      <section aria-labelledby="agent1-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <header class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Agent 1</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="label-sm">Filter Hak Cipta Ketat</span>
+              </span>
+            </div>
+            <h2 id="agent1-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Etsy Trend Researcher</h2>
+            <p class="text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Mencari tren undangan digital terlaris di Etsy menggunakan Google Search Grounding dan menyaring otomatis semua merek dagang atau karakter berlisensi.
+            </p>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+            <label for="select-category" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Kategori Undangan Etsy</label>
+            <select id="select-category" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="Birthday Invitation">Birthday Invitation</option>
+              <option value="Baby Shower Invitation">Baby Shower Invitation</option>
+              <option value="Wedding Invitation">Wedding Invitation</option>
+              <option value="custom">Kustom (Tulis Sendiri)</option>
+            </select>
+          </div>
+
+          <div id="custom-category-wrap" hidden class="lg:col-span-4 flex flex-col gap-gutter-xs">
+            <label for="input-custom-category" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Kategori Kustom</label>
+            <input id="input-custom-category" type="text" placeholder="Contoh: Bridal Shower Botanical" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="lg:col-span-3 flex items-center gap-gutter-sm">
+            <button id="btn-run-agent1" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change disabled:opacity-50">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">travel_explore</span>
+              <span data-design-text-token="label-lg">Mulai Riset Tren</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Agent 1 Output -->
+        <div id="agent1-output" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ringkasan Riset Pasar (Bebas Trademark)</h3>
+            <span id="agent1-category-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm"></span>
+          </div>
+          <div id="agent1-summary" class="text-body-md text-light-on-surface whitespace-pre-line"></div>
+          <div id="agent1-sources" hidden class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Referensi Google Search Grounding:</p>
+            <div id="agent1-sources-list" class="flex flex-wrap gap-gutter-xs"></div>
+          </div>
+        </div>
       </section>
 
-      <!-- ROW 2: ASYMMETRIC BENTO GRID (8 cols Left + 4 cols Right on Desktop) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+      <!-- AGENT 2: ART DIRECTOR & VISUAL ANALYST -->
+      <section id="agent2-section" aria-labelledby="agent2-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="inline-flex w-fit items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Agent 2</span>
+            <h2 id="agent2-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Art Director &amp; Visual Analyst</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Merumuskan 3 opsi konsep gaya berbeda yang setema dan berpotensi laris di Etsy berdasarkan hasil riset.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <label for="select-ratio" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Aspect Ratio:</label>
+            <select id="select-ratio" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="5:7">5:7 (Cetak Undangan)</option>
+              <option value="9:16">9:16 (Mobile / Story)</option>
+            </select>
+          </div>
+        </header>
 
-        <!-- LEFT MAIN STAGE (8 cols) -->
-        <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
-
-          <!-- AI & PRODUCTIVITY TOOLS -->
-          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
-            <header class="flex items-center justify-between gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm">
-                <span class="w-2 h-2 rounded-full bg-tertiary shrink-0" aria-hidden="true"></span>
-                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">AI &amp; Productivity Tools</h2>
-              </div>
-              <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">5 Tools</span>
-            </header>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-gutter-md">
-              <!-- Gmail -->
-              <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <div class="w-9 h-9 rounded bg-error-container/25 text-error flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
-                </div>
-                <div class="min-w-0">
-                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Gmail</h3>
-                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Google Mail</p>
-                </div>
-              </a>
-
-              <!-- Gemini AI -->
-              <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <div class="w-9 h-9 rounded bg-tertiary-container/15 text-tertiary flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
-                </div>
-                <div class="min-w-0">
-                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Gemini AI</h3>
-                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Google AI</p>
-                </div>
-              </a>
-
-              <!-- ChatGPT -->
-              <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <div class="w-9 h-9 rounded bg-secondary-container/15 text-secondary flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
-                </div>
-                <div class="min-w-0">
-                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">ChatGPT</h3>
-                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">OpenAI</p>
-                </div>
-              </a>
-
-              <!-- Canva -->
-              <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <div class="w-9 h-9 rounded bg-primary-container/15 text-primary flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
-                </div>
-                <div class="min-w-0">
-                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Canva</h3>
-                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Desain Grafis</p>
-                </div>
-              </a>
-
-              <!-- Google Flow -->
-              <a href="https://flow.google.com/project/2f9b3ae2-7644-47ec-8dd2-99274567cbbc" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="col-span-2 sm:col-span-1 group rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <div class="w-9 h-9 rounded bg-primary-container/15 text-primary flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
-                </div>
-                <div class="min-w-0">
-                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Google Flow</h3>
-                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Workflow</p>
-                </div>
-              </a>
-            </div>
-          </section>
-
-          <!-- YOUTUBE SEARCH & FOCUS STUDIO -->
-          <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg flex-1">
-            <header class="flex items-center justify-between gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm">
-                <span class="w-2 h-2 rounded-full bg-error shrink-0" aria-hidden="true"></span>
-                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">YouTube Search</h2>
-              </div>
-              <span id="yt-mode-badge" class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Layar Mini</span>
-            </header>
-
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center flex-1">
-              <!-- Search & Audio Presets -->
-              <div class="md:col-span-6 flex flex-col gap-gutter-lg">
-                <form onsubmit="searchYoutube(event)" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm bg-surface-container border border-outline-variant rounded-md p-gutter-xs focus-within:border-primary transition-colors duration-state-change ease-state-change">
-                  <span class="material-symbols-outlined text-outline pl-gutter-sm text-title-md shrink-0" aria-hidden="true">search</span>
-                  <input id="yt-search-input" type="search" aria-label="Cari di YouTube" placeholder="Ketik pencarian YouTube..." class="w-full bg-transparent border-0 text-body-md text-on-surface placeholder:text-outline focus:ring-0 px-gutter-xs py-gutter-sm">
-                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                    <span data-design-text-token="label-lg">Cari</span>
-                  </button>
-                </form>
-
-                <div class="flex flex-col gap-gutter-sm">
-                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Audio Fokus Cepat</span>
-                  <div class="flex flex-wrap gap-gutter-sm" id="preset-list">
-                    <button type="button" onclick="playMusic(&#39;n61ULEU7CO0&#39;, this)" data-video-id="n61ULEU7CO0" data-component-id="button-with-icon-active" data-component-type="button" data-component-variant="with-icon" aria-pressed="true" class="preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary-container/20 border border-primary text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">headphones</span>
-                      <span class="font-label text-label-lg" data-design-text-token="label-lg">Musik Fokus Kerja</span>
-                    </button>
-
-                    <button type="button" onclick="playMusic(&#39;mPZkdNFkNps&#39;, this)" data-video-id="mPZkdNFkNps" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" aria-pressed="false" class="preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
-                      <span class="font-label text-label-lg" data-design-text-token="label-lg">Suara Hujan Tenang</span>
-                    </button>
-
-                    <button type="button" onclick="playMusic(&#39;7NOSDKb0HlU&#39;, this)" data-video-id="7NOSDKb0HlU" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" aria-pressed="false" class="preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">album</span>
-                      <span class="font-label text-label-lg" data-design-text-token="label-lg">Lofi Hip Hop</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Embedded Mini Video Player -->
-              <div class="md:col-span-6 w-full flex flex-col gap-gutter-sm">
-                <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
-                  <span id="yt-now-playing" class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Musik Fokus Kerja</span>
-                  <button type="button" onclick="maximizeYoutube()" aria-label="Maksimalkan pemutar YouTube" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-sm shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_full</span>
-                    <span data-design-text-token="label-sm">Maksimalkan</span>
-                  </button>
-                </div>
-                <div class="aspect-video w-full rounded-md overflow-hidden bg-surface-container-lowest border border-outline-variant">
-                  <iframe id="youtube-player" class="w-full h-full" src="https://www.youtube.com/embed/n61ULEU7CO0" title="Pemutar YouTube Fokus Kerja" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-              </div>
-            </div>
-          </section>
+        <div id="agent2-empty" class="rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-lg text-center">
+          <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Jalankan Agent 1 terlebih dahulu untuk menghasilkan 3 konsep gaya desain.</p>
         </div>
 
-        <!-- RIGHT RAIL: MEDIA & SHARED DOCS (4 cols) -->
-        <aside class="lg:col-span-4 flex flex-col">
-          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
-            <header class="flex items-center justify-between gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm">
-                <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
-                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Media &amp; Shared Docs</h2>
-              </div>
-              <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Quick Links</span>
-            </header>
+        <div id="agent2-cards" hidden class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"></div>
+      </section>
 
-            <div class="flex flex-col gap-gutter-md flex-1">
-              <!-- Item 1: Paperfox Shared -->
-              <a href="https://drive.google.com/drive/folders/1y42GP4J1g9v17b_MBv2Z8ubSLyyGKEHu" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <div class="flex items-center gap-gutter-md min-w-0">
-                  <div class="w-10 h-10 rounded bg-tertiary-container/15 text-tertiary flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-gutter-sm flex-wrap">
-                      <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Paperfox Shared</h3>
-                      <span class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container/20 text-tertiary font-label text-label-sm" data-design-text-token="label-sm">Drive</span>
-                    </div>
-                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dokumen Berbagi &amp; Folder Tim</p>
-                  </div>
-                </div>
-                <span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors duration-state-change ease-state-change shrink-0" aria-hidden="true">arrow_outward</span>
-              </a>
+      <!-- AGENT 3 & AGENT 4 SPLIT WORKSPACE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
-              <!-- Item 2: Google Drive Personal -->
-              <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <div class="flex items-center gap-gutter-md min-w-0">
-                  <div class="w-10 h-10 rounded bg-secondary-container/15 text-secondary flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
-                  </div>
-                  <div class="min-w-0">
-                    <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Google Drive Personal</h3>
-                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Aset Desain &amp; Video — Folder</p>
-                  </div>
-                </div>
-                <span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors duration-state-change ease-state-change shrink-0" aria-hidden="true">arrow_outward</span>
-              </a>
-
-              <!-- Item 3: YouTube Beranda -->
-              <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high hover:border-outline transition-colors transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <div class="flex items-center gap-gutter-md min-w-0">
-                  <div class="w-10 h-10 rounded bg-error-container/25 text-error flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
-                  </div>
-                  <div class="min-w-0">
-                    <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">YouTube Beranda</h3>
-                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Channel Referensi — YouTube</p>
-                  </div>
-                </div>
-                <span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors duration-state-change ease-state-change shrink-0" aria-hidden="true">arrow_outward</span>
-              </a>
+        <!-- AGENT 3: SENIOR INVITATION ILLUSTRATOR -->
+        <section aria-labelledby="agent3-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Agent 3</span>
+              <span id="agent3-ratio-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm tabular-nums">5:7</span>
             </div>
-          </section>
-        </aside>
+            <h2 id="agent3-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Senior Invitation Illustrator</h2>
+            <p id="agent3-style-label" class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pilih konsep gaya dari Agent 2 untuk membuat ilustrasi undangan.</p>
+          </header>
+
+          <div id="agent3-preview-frame" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center p-gutter-md min-h-80">
+            <div id="agent3-placeholder" class="text-center flex flex-col items-center gap-gutter-sm p-gutter-lg">
+              <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant" aria-hidden="true">image</span>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pratinjau desain undangan akan tampil di sini.</p>
+            </div>
+            <img id="agent3-image" hidden alt="Pratinjau Desain Undangan Etsy" class="w-full max-w-sm rounded border border-light-outline-variant object-contain">
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button id="btn-download-png" type="button" disabled data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low disabled:opacity-50 disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Download PNG Resolusi Penuh</span>
+            </button>
+
+            <button id="btn-run-agent4" type="button" disabled data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-50 disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sell</span>
+              <span data-design-text-token="label-lg">Buat SEO &amp; Kirim ke Sheets</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- AGENT 4: ETSY SEO & LISTING SPECIALIST -->
+        <section aria-labelledby="agent4-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Agent 4</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Validasi Ketat Etsy</span>
+            </div>
+            <h2 id="agent4-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Etsy SEO &amp; Listing Specialist</h2>
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Title maks 130 karakter, tepat 13 tagar (masing-masing maks 20 karakter), dan Alt Text maks 250 karakter.</p>
+          </header>
+
+          <!-- Title -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="seo-title" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Etsy Title (Maks 130 karakter)</label>
+              <span id="counter-title" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm tabular-nums">0/130</span>
+            </div>
+            <textarea id="seo-title" rows="2" maxlength="130" placeholder="Judul listing Etsy akan muncul di sini..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+          </div>
+
+          <!-- Tags -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="seo-tags" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Etsy Tags (Tepat 13 tag, maks 20 karakter/tag)</label>
+              <span id="counter-tags" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm tabular-nums">0/13 tag</span>
+            </div>
+            <textarea id="seo-tags" rows="2" placeholder="tag 1, tag 2, ... (13 tag dipisah koma)" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            <div id="tags-chip-preview" class="flex flex-wrap gap-gutter-xs pt-gutter-xs"></div>
+          </div>
+
+          <!-- Alt Text -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="seo-alt" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Alt Text (Maks 250 karakter)</label>
+              <span id="counter-alt" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm tabular-nums">0/250</span>
+            </div>
+            <textarea id="seo-alt" rows="3" maxlength="250" placeholder="Deskripsi Alt Text aksesibilitas &amp; SEO..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+          </div>
+
+          <!-- Sheets Push & TSV Backup -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+            <button id="btn-send-sheets" type="button" disabled data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container disabled:opacity-50 disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="label-md">Kirim Langsung ke Google Sheets</span>
+            </button>
+
+            <button id="btn-copy-tsv" type="button" disabled data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low disabled:opacity-50 disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-lg">Copy Format TSV</span>
+            </button>
+          </div>
+        </section>
 
       </div>
     </main>
   </div>
 
   <script>
-    function updateClock() {
-      const clockEl = document.getElementById('live-clock');
-      if (!clockEl) return;
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
-      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      clockEl.textContent = `${dateStr} • ${timeStr}`;
-    }
-    updateClock();
-    setInterval(updateClock, 30000);
+    (function () {
+      'use strict';
 
-    let currentYoutubeExternalUrl = 'https://www.youtube.com/watch?v=n61ULEU7CO0';
+      // -----------------------------------------------------------------------
+      // State & Safe localStorage Helpers
+      // -----------------------------------------------------------------------
+      const STORAGE_KEYS = {
+        geminiKey: 'etsy_ai_gemini_key',
+        gasUrl: 'etsy_ai_gas_url'
+      };
 
-    function searchYoutube(event) {
-      event.preventDefault();
-      const input = document.getElementById('yt-search-input');
-      const query = input.value.trim();
-      if (query !== '') {
-        const player = document.getElementById('youtube-player');
-        const nowPlaying = document.getElementById('yt-now-playing');
-        const encoded = encodeURIComponent(query);
-        if (player) {
-          player.src = `https://www.youtube.com/embed?listType=search&list=${encoded}&autoplay=1`;
+      const state = {
+        geminiKey: '',
+        gasUrl: '',
+        category: 'Birthday Invitation',
+        aspectRatio: '5:7',
+        trendSummary: '',
+        concepts: [],
+        selectedConcept: null,
+        imageDataUrl: '',
+        seo: { title: '', tags: '', altText: '' }
+      };
+
+      function safeReadStorage(key) {
+        try {
+          return window.localStorage ? (window.localStorage.getItem(key) || '') : '';
+        } catch (err) {
+          return '';
         }
-        if (nowPlaying) {
-          nowPlaying.textContent = `Hasil: "${query}"`;
-        }
-        currentYoutubeExternalUrl = `https://www.youtube.com/results?search_query=${encoded}`;
+      }
 
-        document.querySelectorAll('.preset-btn').forEach((btn) => {
-          btn.setAttribute('aria-pressed', 'false');
-          btn.className = 'preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
-          const icon = btn.querySelector('.material-symbols-outlined');
-          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+      function safeWriteStorage(key, value) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, value);
+          }
+        } catch (err) {
+          // Ignore opaque-origin SecurityError in sandboxed preview
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // DOM References
+      // -----------------------------------------------------------------------
+      const el = {
+        settingsPanel: document.getElementById('settings-panel'),
+        btnToggleSettings: document.getElementById('btn-toggle-settings'),
+        inputGeminiKey: document.getElementById('input-gemini-key'),
+        inputGasUrl: document.getElementById('input-gas-url'),
+        btnToggleKeyVis: document.getElementById('btn-toggle-key-vis'),
+        iconKeyVis: document.getElementById('icon-key-vis'),
+        btnSaveSettings: document.getElementById('btn-save-settings'),
+        dotGemini: document.getElementById('dot-gemini'),
+        dotSheets: document.getElementById('dot-sheets'),
+
+        globalToast: document.getElementById('global-toast'),
+        toastIcon: document.getElementById('toast-icon'),
+        toastMessage: document.getElementById('toast-message'),
+        btnCloseToast: document.getElementById('btn-close-toast'),
+
+        selectCategory: document.getElementById('select-category'),
+        customCategoryWrap: document.getElementById('custom-category-wrap'),
+        inputCustomCategory: document.getElementById('input-custom-category'),
+        btnRunAgent1: document.getElementById('btn-run-agent1'),
+        agent1Output: document.getElementById('agent1-output'),
+        agent1CategoryPill: document.getElementById('agent1-category-pill'),
+        agent1Summary: document.getElementById('agent1-summary'),
+        agent1Sources: document.getElementById('agent1-sources'),
+        agent1SourcesList: document.getElementById('agent1-sources-list'),
+
+        selectRatio: document.getElementById('select-ratio'),
+        agent2Empty: document.getElementById('agent2-empty'),
+        agent2Cards: document.getElementById('agent2-cards'),
+
+        agent3RatioBadge: document.getElementById('agent3-ratio-badge'),
+        agent3StyleLabel: document.getElementById('agent3-style-label'),
+        agent3Placeholder: document.getElementById('agent3-placeholder'),
+        agent3Image: document.getElementById('agent3-image'),
+        btnDownloadPng: document.getElementById('btn-download-png'),
+        btnRunAgent4: document.getElementById('btn-run-agent4'),
+
+        seoTitle: document.getElementById('seo-title'),
+        seoTags: document.getElementById('seo-tags'),
+        seoAlt: document.getElementById('seo-alt'),
+        counterTitle: document.getElementById('counter-title'),
+        counterTags: document.getElementById('counter-tags'),
+        counterAlt: document.getElementById('counter-alt'),
+        tagsChipPreview: document.getElementById('tags-chip-preview'),
+        btnSendSheets: document.getElementById('btn-send-sheets'),
+        btnCopyTsv: document.getElementById('btn-copy-tsv')
+      };
+
+      // -----------------------------------------------------------------------
+      // UI Utilities
+      // -----------------------------------------------------------------------
+      function showToast(message, type) {
+        const iconMap = { success: 'check_circle', error: 'error', info: 'info', warning: 'warning' };
+        el.toastIcon.textContent = iconMap[type] || 'info';
+        el.toastMessage.textContent = message;
+        el.globalToast.className = 'rounded-md border px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md ' +
+          (type === 'error' ? 'border-light-error bg-light-error-container text-light-on-error-container' :
+           type === 'success' ? 'border-success bg-success-container text-on-success-container' :
+           'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface');
+        el.globalToast.hidden = false;
+      }
+
+      function updateConnectionDots() {
+        el.dotGemini.className = 'inline-block w-2 h-2 rounded-full ' + (state.geminiKey ? 'bg-success' : 'bg-warning');
+        el.dotSheets.className = 'inline-block w-2 h-2 rounded-full ' + (state.gasUrl ? 'bg-success' : 'bg-warning');
+      }
+
+      function setButtonLoading(btn, isLoading, loadingText, defaultHtml) {
+        if (isLoading) {
+          btn.dataset.defaultHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-title-lg" aria-hidden="true">progress_activity</span><span>' + loadingText + '</span>';
+        } else {
+          btn.disabled = false;
+          btn.innerHTML = defaultHtml || btn.dataset.defaultHtml || btn.innerHTML;
+        }
+      }
+
+      function getActiveCategory() {
+        if (el.selectCategory.value === 'custom') {
+          return (el.inputCustomCategory.value || '').trim() || 'Custom Digital Invitation';
+        }
+        return el.selectCategory.value;
+      }
+
+      function activateStep(stepNum) {
+        for (let i = 1; i <= 4; i++) {
+          const pill = document.getElementById('step-pill-' + i);
+          if (!pill) continue;
+          const badge = pill.querySelector('span');
+          if (i <= stepNum) {
+            pill.className = 'rounded-md border border-light-primary bg-light-surface-container-lowest p-gutter-md flex items-center gap-gutter-sm';
+            badge.className = 'w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-mono-md shrink-0';
+          } else {
+            pill.className = 'rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex items-center gap-gutter-sm';
+            badge.className = 'w-8 h-8 rounded-full bg-light-surface-container-highest text-light-on-surface flex items-center justify-center font-mono text-mono-md shrink-0';
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Gemini API Helpers
+      // -----------------------------------------------------------------------
+      async function callGeminiText(prompt, options) {
+        if (!state.geminiKey) {
+          throw new Error('Masukkan dan simpan Gemini API Key terlebih dahulu di Pengaturan Koneksi.');
+        }
+
+        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.geminiKey);
+        const body = {
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: (options && options.temperature !== undefined) ? options.temperature : 0.7
+          }
+        };
+
+        if (options && options.useSearch) {
+          body.tools = [{ google_search: {} }];
+        }
+        if (options && options.responseMimeType) {
+          body.generationConfig.responseMimeType = options.responseMimeType;
+        }
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          const msg = (data && data.error && data.error.message) ? data.error.message : 'Gagal menghubungi Gemini API.';
+          throw new Error(msg);
+        }
+
+        const candidate = data.candidates && data.candidates[0];
+        const parts = candidate && candidate.content && candidate.content.parts ? candidate.content.parts : [];
+        const text = parts.map(p => p.text || '').join('\n').trim();
+        const groundingChunks = (candidate && candidate.groundingMetadata && candidate.groundingMetadata.groundingChunks) || [];
+        return { text, groundingChunks };
+      }
+
+      function parseJsonFromText(raw) {
+        const cleaned = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+        return JSON.parse(cleaned);
+      }
+
+      // Crop / resize generated image to exact 5:7 (1500x2100) or 9:16 (1080x1920)
+      function normalizeImageToRatio(dataUrl, ratio) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            const targetW = ratio === '9:16' ? 1080 : 1500;
+            const targetH = ratio === '9:16' ? 1920 : 2100;
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+
+            const srcRatio = img.width / img.height;
+            const dstRatio = targetW / targetH;
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+            if (srcRatio > dstRatio) {
+              sw = img.height * dstRatio;
+              sx = (img.width - sw) / 2;
+            } else if (srcRatio < dstRatio) {
+              sh = img.width / dstRatio;
+              sy = (img.height - sh) / 2;
+            }
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+            resolve(canvas.toDataURL('image/png'));
+          };
+          img.onerror = () => reject(new Error('Gagal memproses gambar hasil generate.'));
+          img.src = dataUrl;
         });
       }
-    }
 
-    function playMusic(videoId, activeBtn) {
-      const player = document.getElementById('youtube-player');
-      const nowPlaying = document.getElementById('yt-now-playing');
-      if (player) {
-        player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-      }
-      currentYoutubeExternalUrl = `https://www.youtube.com/watch?v=${videoId}`;
-
-      const buttons = document.querySelectorAll('.preset-btn');
-      buttons.forEach((btn) => {
-        const isActive = btn === activeBtn;
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        const icon = btn.querySelector('.material-symbols-outlined');
-        if (isActive) {
-          btn.className = 'preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary-container/20 border border-primary text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
-          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
-          if (nowPlaying) {
-            const label = btn.querySelector('[data-design-text-token="label-lg"]');
-            if (label) nowPlaying.textContent = label.textContent;
-          }
-        } else {
-          btn.className = 'preset-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
-          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+      async function generateInvitationImage(visualPrompt, ratio) {
+        if (!state.geminiKey) {
+          throw new Error('Masukkan dan simpan Gemini API Key terlebih dahulu.');
         }
-      });
-    }
 
-    function maximizeYoutube() {
-      window.open(currentYoutubeExternalUrl, '_blank', 'noopener,noreferrer');
-    }
+        const imagenAspect = ratio === '9:16' ? '9:16' : '3:4';
+        const fullPrompt = visualPrompt + '. High-resolution printable digital invitation template background & border artwork, clean central copy space, zero trademarked characters, no watermarks, studio flat-lay or crisp full-bleed card design.';
+
+        // Primary: Imagen 3
+        try {
+          const imagenUrl = 'https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=' + encodeURIComponent(state.geminiKey);
+          const res = await fetch(imagenUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              instances: [{ prompt: fullPrompt }],
+              parameters: { sampleCount: 1, aspectRatio: imagenAspect }
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const b64 = data && data.predictions && data.predictions[0] && data.predictions[0].bytesBase64Encoded;
+            if (b64) {
+              return await normalizeImageToRatio('data:image/png;base64,' + b64, ratio);
+            }
+          }
+        } catch (err) {
+          // Fall through to Gemini native image generation
+        }
+
+        // Fallback: Gemini 2.5 Flash Image
+        const geminiImgUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=' + encodeURIComponent(state.geminiKey);
+        const res2 = await fetch(geminiImgUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: 'Generate a vertical ' + ratio + ' invitation card design: ' + fullPrompt }] }],
+            generationConfig: { responseModalities: ['IMAGE'] }
+          })
+        });
+        const data2 = await res2.json();
+        if (!res2.ok) {
+          const msg = (data2 && data2.error && data2.error.message) ? data2.error.message : 'Gagal membuat gambar.';
+          throw new Error(msg);
+        }
+        const parts2 = (data2.candidates && data2.candidates[0] && data2.candidates[0].content && data2.candidates[0].content.parts) || [];
+        const imgPart = parts2.find(p => p.inlineData && p.inlineData.data);
+        if (!imgPart) {
+          throw new Error('Model tidak mengembalikan data gambar.');
+        }
+        const mime = imgPart.inlineData.mimeType || 'image/png';
+        return await normalizeImageToRatio('data:' + mime + ';base64,' + imgPart.inlineData.data, ratio);
+      }
+
+      // -----------------------------------------------------------------------
+      // Agent 1: Etsy Trend Researcher (Search Grounding + Copyright Filter)
+      // -----------------------------------------------------------------------
+      async function runAgent1() {
+        const category = getActiveCategory();
+        state.category = category;
+        setButtonLoading(el.btnRunAgent1, true, 'Meriset Tren Etsy...');
+
+        try {
+          const prompt1 = [
+            'Kamu adalah Agent 1: Etsy Trend Researcher.',
+            'Gunakan Google Search untuk meriset tren desain undangan digital yang sedang laris di Etsy pada tahun ini untuk kategori: "' + category + '".',
+            'ATURAN FILTER HAK CIPTA KETAT (WAJIB):',
+            '- Saring dan BUANG semua tren, tema, atau kata kunci yang mengandung merek dagang terdaftar (trademark), karakter kartun/anime/film berhak cipta (misalnya Disney, Marvel, Barbie, Sanrio, Pokemon, Harry Potter, dll), nama artis/band, atau IP berlisensi.',
+            '- Hanya tampilkan tren estetika, palet warna, tipografi, dan motif umum yang 100% aman dari pelanggaran hak cipta di Etsy.',
+            'Berikan ringkasan terstruktur dalam Bahasa Indonesia (maksimal 5 poin tren utama + kata kunci visual yang aman).'
+          ].join('\n');
+
+          const result = await callGeminiText(prompt1, { useSearch: true, temperature: 0.4 });
+          state.trendSummary = result.text;
+
+          el.agent1CategoryPill.textContent = category;
+          el.agent1Summary.textContent = result.text;
+          el.agent1Output.hidden = false;
+
+          // Render Grounding Sources
+          el.agent1SourcesList.innerHTML = '';
+          const webSources = (result.groundingChunks || []).filter(c => c.web && c.web.uri);
+          if (webSources.length > 0) {
+            webSources.slice(0, 5).forEach(chunk => {
+              const a = document.createElement('a');
+              a.href = chunk.web.uri;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-tertiary hover:underline';
+              a.textContent = chunk.web.title || chunk.web.uri;
+              el.agent1SourcesList.appendChild(a);
+            });
+            el.agent1Sources.hidden = false;
+          } else {
+            el.agent1Sources.hidden = true;
+          }
+
+          activateStep(2);
+          showToast('Riset Agent 1 selesai. Agent 2 sedang menyusun 3 konsep gaya...', 'info');
+          await runAgent2();
+        } catch (err) {
+          showToast(err.message || 'Gagal menjalankan Agent 1.', 'error');
+        } finally {
+          setButtonLoading(el.btnRunAgent1, false);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Agent 2: Art Director & Visual Analyst (3 Style Variations)
+      // -----------------------------------------------------------------------
+      async function runAgent2() {
+        const prompt2 = [
+          'Kamu adalah Agent 2: Art Director & Visual Analyst untuk produk undangan digital Etsy.',
+          'Kategori: "' + state.category + '".',
+          'Hasil riset Agent 1 (sudah bebas hak cipta):',
+          state.trendSummary,
+          '',
+          'Rumuskan TEPAT 3 Opsi Konsep Gaya (Style Variations) berbeda yang setema dan berpotensi laris di Etsy.',
+          'Kembalikan HANYA JSON array valid dengan struktur persis:',
+          '[',
+          '  {',
+          '    "namaGaya": "Nama gaya singkat dan menjual",',
+          '    "alasanLaris": "Alasan singkat mengapa gaya ini laris di Etsy (maks 2 kalimat)",',
+          '    "paletWarna": ["#HEX1", "#HEX2", "#HEX3", "#HEX4"],',
+          '    "visualPrompt": "Detailed English image generation prompt describing composition, motif, texture, typography style, and color palette, strictly copyright-free"',
+          '  }',
+          ']'
+        ].join('\n');
+
+        const result = await callGeminiText(prompt2, { responseMimeType: 'application/json', temperature: 0.7 });
+        const concepts = parseJsonFromText(result.text);
+        if (!Array.isArray(concepts) || concepts.length === 0) {
+          throw new Error('Agent 2 gagal menghasilkan 3 konsep gaya.');
+        }
+        state.concepts = concepts.slice(0, 3);
+        renderAgent2Cards();
+        showToast('Agent 2 selesai! Pilih salah satu dari 3 gaya untuk dibuatkan gambarnya.', 'success');
+      }
+
+      function renderAgent2Cards() {
+        el.agent2Empty.hidden = true;
+        el.agent2Cards.hidden = false;
+        el.agent2Cards.innerHTML = '';
+
+        state.concepts.forEach((concept, idx) => {
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full';
+
+          const swatchesHtml = (concept.paletWarna || []).slice(0, 4).map(hex => {
+            const safeHex = /^#[0-9A-Fa-f]{6}$/.test(hex) ? hex : '#882D09';
+            return '<span class="inline-flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm">' +
+              '<span class="w-3.5 h-3.5 rounded-sm border border-light-outline-variant" style="background-color:' + safeHex + '"></span>' +
+              '<span>' + safeHex + '</span>' +
+            '</span>';
+          }).join('');
+
+          card.innerHTML =
+            '<div class="flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-center justify-between gap-gutter-xs">' +
+                '<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high font-label text-label-sm text-light-on-surface">Opsi ' + (idx + 1) + '</span>' +
+              '</div>' +
+              '<h3 class="font-headline text-headline-md text-light-on-surface">' + escapeHtml(concept.namaGaya) + '</h3>' +
+              '<p class="text-body-md text-light-on-surface-variant">' + escapeHtml(concept.alasanLaris) + '</p>' +
+              '<div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">' + swatchesHtml + '</div>' +
+            '</div>' +
+            '<footer class="pt-gutter-md border-t border-light-outline-variant">' +
+              '<button type="button" data-concept-index="' + idx + '" class="btn-generate-style w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">' +
+                '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>' +
+                '<span>Buat Gambar Gaya Ini</span>' +
+              '</button>' +
+            '</footer>';
+
+          el.agent2Cards.appendChild(card);
+        });
+
+        el.agent2Cards.querySelectorAll('.btn-generate-style').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-concept-index'));
+            runAgent3(idx, btn);
+          });
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // Agent 3: Senior Invitation Illustrator
+      // -----------------------------------------------------------------------
+      async function runAgent3(conceptIndex, triggerBtn) {
+        const concept = state.concepts[conceptIndex];
+        if (!concept) return;
+
+        state.selectedConcept = concept;
+        state.aspectRatio = el.selectRatio.value;
+        el.agent3RatioBadge.textContent = state.aspectRatio;
+        el.agent3StyleLabel.textContent = 'Gaya aktif: ' + concept.namaGaya;
+        activateStep(3);
+
+        setButtonLoading(triggerBtn, true, 'Menggambar...');
+        try {
+          const dataUrl = await generateInvitationImage(concept.visualPrompt, state.aspectRatio);
+          state.imageDataUrl = dataUrl;
+
+          el.agent3Placeholder.hidden = true;
+          el.agent3Image.src = dataUrl;
+          el.agent3Image.hidden = false;
+          el.btnDownloadPng.disabled = false;
+          el.btnRunAgent4.disabled = false;
+
+          showToast('Gambar undangan (' + state.aspectRatio + ') selesai dibuat!', 'success');
+        } catch (err) {
+          showToast(err.message || 'Gagal membuat gambar pada Agent 3.', 'error');
+        } finally {
+          setButtonLoading(triggerBtn, false);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Agent 4: Etsy SEO & Listing Specialist (Strict JS Validation)
+      // -----------------------------------------------------------------------
+      function clampAtWordBoundary(text, maxLen) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (clean.length <= maxLen) return clean;
+        const cut = clean.slice(0, maxLen);
+        const lastSpace = cut.lastIndexOf(' ');
+        return (lastSpace > Math.floor(maxLen * 0.6) ? cut.slice(0, lastSpace) : cut).trim();
+      }
+
+      function enforceEtsyTags(rawTags, category) {
+        const list = Array.isArray(rawTags)
+          ? rawTags
+          : String(rawTags || '').split(',');
+
+        const seen = new Set();
+        const valid = [];
+
+        const pushTag = (t) => {
+          let clean = String(t || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9\s-]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (!clean) return;
+          if (clean.length > 20) {
+            clean = clampAtWordBoundary(clean, 20);
+          }
+          if (clean.length >= 2 && clean.length <= 20 && !seen.has(clean)) {
+            seen.add(clean);
+            valid.push(clean);
+          }
+        };
+
+        list.forEach(pushTag);
+
+        const fallbackPool = [
+          'digital invitation',
+          'printable invite',
+          'editable template',
+          'instant download',
+          'party invitation',
+          'custom invite card',
+          'minimalist invite',
+          'modern invitation',
+          'event stationery',
+          'printable card',
+          'digital download',
+          'diy invitation',
+          'celebration card',
+          category.toLowerCase().slice(0, 20)
+        ];
+
+        for (let i = 0; i < fallbackPool.length && valid.length < 13; i++) {
+          pushTag(fallbackPool[i]);
+        }
+
+        return valid.slice(0, 13);
+      }
+
+      function refreshSeoCounters() {
+        const titleVal = el.seoTitle.value || '';
+        const altVal = el.seoAlt.value || '';
+        const rawTags = (el.seoTags.value || '').split(',').map(s => s.trim()).filter(Boolean);
+
+        el.counterTitle.textContent = titleVal.length + '/130';
+        el.counterTitle.className = 'px-gutter-sm py-gutter-xs rounded-full font-mono text-mono-sm tabular-nums ' +
+          (titleVal.length > 0 && titleVal.length <= 130 ? 'bg-success-container text-on-success-container' : 'bg-light-surface-container-high text-light-on-surface');
+
+        const allTagsUnder20 = rawTags.length === 13 && rawTags.every(t => t.length <= 20);
+        el.counterTags.textContent = rawTags.length + '/13 tag';
+        el.counterTags.className = 'px-gutter-sm py-gutter-xs rounded-full font-mono text-mono-sm tabular-nums ' +
+          (allTagsUnder20 ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container');
+
+        el.counterAlt.textContent = altVal.length + '/250';
+        el.counterAlt.className = 'px-gutter-sm py-gutter-xs rounded-full font-mono text-mono-sm tabular-nums ' +
+          (altVal.length > 0 && altVal.length <= 250 ? 'bg-success-container text-on-success-container' : 'bg-light-surface-container-high text-light-on-surface');
+
+        el.tagsChipPreview.innerHTML = '';
+        rawTags.forEach(tag => {
+          const over = tag.length > 20;
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full font-mono text-mono-sm ' +
+            (over ? 'bg-light-error-container text-light-on-error-container' : 'bg-light-surface-container-high text-light-on-surface');
+          chip.textContent = tag + ' (' + tag.length + ')';
+          el.tagsChipPreview.appendChild(chip);
+        });
+
+        const hasReadySeo = titleVal.trim().length > 0 && rawTags.length > 0;
+        el.btnSendSheets.disabled = !hasReadySeo;
+        el.btnCopyTsv.disabled = !hasReadySeo;
+      }
+
+      async function runAgent4() {
+        if (!state.selectedConcept) {
+          showToast('Pilih gaya dan buat gambar di Agent 3 terlebih dahulu.', 'warning');
+          return;
+        }
+        activateStep(4);
+        setButtonLoading(el.btnRunAgent4, true, 'Menulis SEO Etsy...');
+
+        try {
+          const prompt4 = [
+            'Kamu adalah Agent 4: Etsy SEO & Listing Specialist.',
+            'Buat metadata SEO Etsy dalam Bahasa Inggris yang natural, berkonversi tinggi, dan 100% bebas merek dagang untuk produk undangan digital:',
+            '- Kategori: ' + state.category,
+            '- Rasio: ' + state.aspectRatio,
+            '- Gaya Desain: ' + state.selectedConcept.namaGaya,
+            '- Deskripsi Gaya: ' + state.selectedConcept.alasanLaris,
+            '',
+            'ATURAN KETAT (WAJIB DIPATUHI):',
+            '1. "title": Maksimal 130 karakter.',
+            '2. "tags": Array berisi TEPAT 13 string tagar, setiap tag MAKSIMAL 20 karakter (huruf kecil, tanpa tanda koma/simbol aneh).',
+            '3. "altText": Maksimal 250 karakter, deskriptif untuk aksesibilitas dan SEO.',
+            '',
+            'Kembalikan HANYA JSON object valid:',
+            '{"title": "...", "tags": ["tag1", ...], "altText": "..."}'
+          ].join('\n');
+
+          const result = await callGeminiText(prompt4, { responseMimeType: 'application/json', temperature: 0.5 });
+          const parsed = parseJsonFromText(result.text);
+
+          const cleanTitle = clampAtWordBoundary(parsed.title, 130);
+          const cleanTags = enforceEtsyTags(parsed.tags, state.category);
+          const cleanAlt = clampAtWordBoundary(parsed.altText, 250);
+
+          el.seoTitle.value = cleanTitle;
+          el.seoTags.value = cleanTags.join(', ');
+          el.seoAlt.value = cleanAlt;
+          refreshSeoCounters();
+
+          showToast('Metadata SEO Etsy (130 char Title, 13 Tags, 250 char Alt Text) siap!', 'success');
+        } catch (err) {
+          showToast(err.message || 'Gagal menghasilkan SEO pada Agent 4.', 'error');
+        } finally {
+          setButtonLoading(el.btnRunAgent4, false);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Google Sheets POST & TSV Backup
+      // -----------------------------------------------------------------------
+      async function sendToGoogleSheets() {
+        if (!state.gasUrl) {
+          showToast('Masukkan Google Apps Script Web App URL di Pengaturan Koneksi.', 'warning');
+          el.settingsPanel.hidden = false;
+          return;
+        }
+
+        const payload = {
+          kategori: state.category,
+          rasio: state.aspectRatio,
+          gaya: state.selectedConcept ? state.selectedConcept.namaGaya : '',
+          title: clampAtWordBoundary(el.seoTitle.value, 130),
+          tags: enforceEtsyTags(el.seoTags.value, state.category).join(', '),
+          altText: clampAtWordBoundary(el.seoAlt.value, 250)
+        };
+
+        setButtonLoading(el.btnSendSheets, true, 'Mengirim ke Sheets...');
+        try {
+          const res = await fetch(state.gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await res.json();
+          if (data && data.status === 'success') {
+            showToast(data.message || 'Data berhasil disimpan ke Google Sheets!', 'success');
+          } else {
+            throw new Error((data && data.message) || 'Google Sheets mengembalikan respons error.');
+          }
+        } catch (err) {
+          showToast('Gagal kirim ke Google Sheets: ' + (err.message || 'Periksa Web App URL & izin deploy Anyone.'), 'error');
+        } finally {
+          setButtonLoading(el.btnSendSheets, false);
+        }
+      }
+
+      async function copyTsvBackup() {
+        const title = clampAtWordBoundary(el.seoTitle.value, 130).replace(/\t|\r?\n/g, ' ');
+        const tags = enforceEtsyTags(el.seoTags.value, state.category).join(', ').replace(/\t|\r?\n/g, ' ');
+        const alt = clampAtWordBoundary(el.seoAlt.value, 250).replace(/\t|\r?\n/g, ' ');
+        const tsv = [title, tags, alt].join('\t');
+
+        try {
+          await navigator.clipboard.writeText(tsv);
+          showToast('Format TSV (Title \\t Tags \\t Alt Text) berhasil disalin!', 'success');
+        } catch (err) {
+          showToast('Clipboard diblokir browser. Salin manual dari kolom teks.', 'warning');
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // -----------------------------------------------------------------------
+      // Event Bindings & Init
+      // -----------------------------------------------------------------------
+      function init() {
+        state.geminiKey = safeReadStorage(STORAGE_KEYS.geminiKey);
+        state.gasUrl = safeReadStorage(STORAGE_KEYS.gasUrl);
+        el.inputGeminiKey.value = state.geminiKey;
+        el.inputGasUrl.value = state.gasUrl;
+        updateConnectionDots();
+
+        el.btnToggleSettings.addEventListener('click', () => {
+          el.settingsPanel.hidden = !el.settingsPanel.hidden;
+        });
+
+        el.btnToggleKeyVis.addEventListener('click', () => {
+          const isPwd = el.inputGeminiKey.type === 'password';
+          el.inputGeminiKey.type = isPwd ? 'text' : 'password';
+          el.iconKeyVis.textContent = isPwd ? 'visibility_off' : 'visibility';
+        });
+
+        el.btnSaveSettings.addEventListener('click', () => {
+          state.geminiKey = (el.inputGeminiKey.value || '').trim();
+          state.gasUrl = (el.inputGasUrl.value || '').trim();
+          safeWriteStorage(STORAGE_KEYS.geminiKey, state.geminiKey);
+          safeWriteStorage(STORAGE_KEYS.gasUrl, state.gasUrl);
+          updateConnectionDots();
+          showToast('Pengaturan koneksi disimpan ke localStorage.', 'success');
+        });
+
+        el.btnCloseToast.addEventListener('click', () => {
+          el.globalToast.hidden = true;
+        });
+
+        el.selectCategory.addEventListener('change', () => {
+          el.customCategoryWrap.hidden = el.selectCategory.value !== 'custom';
+        });
+
+        el.selectRatio.addEventListener('change', () => {
+          state.aspectRatio = el.selectRatio.value;
+          el.agent3RatioBadge.textContent = state.aspectRatio;
+        });
+
+        el.btnRunAgent1.addEventListener('click', runAgent1);
+        el.btnRunAgent4.addEventListener('click', runAgent4);
+        el.btnSendSheets.addEventListener('click', sendToGoogleSheets);
+        el.btnCopyTsv.addEventListener('click', copyTsvBackup);
+
+        el.btnDownloadPng.addEventListener('click', () => {
+          if (!state.imageDataUrl) return;
+          const a = document.createElement('a');
+          a.href = state.imageDataUrl;
+          const slug = (state.selectedConcept ? state.selectedConcept.namaGaya : 'etsy-invitation')
+            .toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          a.download = slug + '-' + state.aspectRatio.replace(':', 'x') + '.png';
+          a.click();
+        });
+
+        [el.seoTitle, el.seoTags, el.seoAlt].forEach(input => {
+          input.addEventListener('input', refreshSeoCounters);
+        });
+
+        refreshSeoCounters();
+      }
+
+      init();
+    })();
   </script>
 
 
