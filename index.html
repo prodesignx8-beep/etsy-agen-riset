@@ -276,8 +276,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div id="step-pill-1" class="rounded-md border border-light-primary bg-light-surface-container-lowest p-gutter-md flex items-center gap-gutter-sm">
           <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-mono-md shrink-0">1</span>
           <div class="min-w-0">
-            <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Trend Researcher</p>
-            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Riset &amp; Filter IP</p>
+            <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Listing Analyzer</p>
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Input URL &amp; Filter IP</p>
           </div>
         </div>
         <div id="step-pill-2" class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex items-center gap-gutter-sm">
@@ -303,7 +303,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </nav>
 
-      <!-- AGENT 1: ETSY TREND RESEARCHER -->
+      <!-- AGENT 1: LISTING & PRODUCT URL ANALYZER -->
       <section aria-labelledby="agent1-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
         <header class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
@@ -314,16 +314,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-sm">Filter Hak Cipta Ketat</span>
               </span>
             </div>
-            <h2 id="agent1-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Etsy Trend Researcher</h2>
+            <h2 id="agent1-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Listing &amp; Product URL Analyzer</h2>
             <p class="text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
-              Mencari tren undangan digital terlaris di Etsy menggunakan Google Search Grounding dan menyaring otomatis semua merek dagang atau karakter berlisensi.
+              Tempel URL produk atau listing Etsy untuk dianalisis tema, palet, dan daya tariknya secara otomatis, sambil menyaring seluruh merek dagang atau karakter berhak cipta.
             </p>
           </div>
         </header>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
-          <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
-            <label for="select-category" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Kategori Undangan Etsy</label>
+          <div class="lg:col-span-6 flex flex-col gap-gutter-xs">
+            <label for="input-listing-url" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">URL Produk atau Listing Etsy</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md" aria-hidden="true">link</span>
+              <input id="input-listing-url" type="url" placeholder="https://www.etsy.com/listing/1234567890/..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-xs">
+            <label for="select-category" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Kategori Katalog</label>
             <select id="select-category" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
               <option value="Birthday Invitation">Birthday Invitation</option>
               <option value="Baby Shower Invitation">Baby Shower Invitation</option>
@@ -332,15 +340,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </select>
           </div>
 
-          <div id="custom-category-wrap" hidden class="lg:col-span-4 flex flex-col gap-gutter-xs">
+          <div id="custom-category-wrap" hidden class="lg:col-span-3 flex flex-col gap-gutter-xs">
             <label for="input-custom-category" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Kategori Kustom</label>
-            <input id="input-custom-category" type="text" placeholder="Contoh: Bridal Shower Botanical" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <input id="input-custom-category" type="text" placeholder="Contoh: Bridal Shower" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
           </div>
 
           <div class="lg:col-span-3 flex items-center gap-gutter-sm">
             <button id="btn-run-agent1" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change disabled:opacity-50">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">travel_explore</span>
-              <span data-design-text-token="label-lg">Mulai Riset Tren</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">link</span>
+              <span data-design-text-token="label-lg">Analisis URL Listing</span>
             </button>
           </div>
         </div>
@@ -348,12 +356,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Agent 1 Output -->
         <div id="agent1-output" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ringkasan Riset Pasar (Bebas Trademark)</h3>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ringkasan Analisis Listing (Bebas Trademark)</h3>
             <span id="agent1-category-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm"></span>
           </div>
           <div id="agent1-summary" class="text-body-md text-light-on-surface whitespace-pre-line"></div>
           <div id="agent1-sources" hidden class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
-            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Referensi Google Search Grounding:</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Referensi URL &amp; Grounding:</p>
             <div id="agent1-sources-list" class="flex flex-wrap gap-gutter-xs"></div>
           </div>
         </div>
@@ -545,6 +553,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         toastMessage: document.getElementById('toast-message'),
         btnCloseToast: document.getElementById('btn-close-toast'),
 
+        inputListingUrl: document.getElementById('input-listing-url'),
         selectCategory: document.getElementById('select-category'),
         customCategoryWrap: document.getElementById('custom-category-wrap'),
         inputCustomCategory: document.getElementById('input-custom-category'),
@@ -801,88 +810,108 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       // -----------------------------------------------------------------------
-      // Opsional: Etsy Open API v3 via Proxy Code.gs
+      // Opsional: Ambil Detail URL Produk / Listing via Proxy Code.gs
       // -----------------------------------------------------------------------
-      async function fetchEtsyLiveListings(category) {
-        if (!state.etsyKey || !state.gasUrl) return null;
+      async function fetchListingByUrl(targetUrl) {
+        if (!state.gasUrl) return null;
         try {
           const res = await fetch(state.gasUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
-              action: 'searchEtsy',
-              etsyApiKey: state.etsyKey,
-              keywords: category + ' digital'
+              action: 'fetchListingUrl',
+              url: targetUrl,
+              etsyApiKey: state.etsyKey || ''
             })
           });
           const data = await res.json();
-          if (data && data.status === 'success' && Array.isArray(data.listings)) {
-            return data.listings;
+          if (data && data.status === 'success' && data.listing) {
+            return data;
           }
         } catch (err) {
-          // Abaikan dan lanjut dengan Google Search Grounding saja
+          // Lanjutkan dengan analisis Gemini Search Grounding jika proxy tidak tersedia
         }
         return null;
       }
 
       // -----------------------------------------------------------------------
-      // Agent 1: Etsy Trend Researcher (Search Grounding / Etsy API + Copyright Filter)
+      // Agent 1: Listing & Product URL Analyzer (URL + Copyright Filter)
       // -----------------------------------------------------------------------
       async function runAgent1() {
+        const listingUrl = (el.inputListingUrl.value || '').trim();
+        if (!listingUrl || !/^https?:\/\//i.test(listingUrl)) {
+          showToast('Masukkan URL produk atau listing Etsy yang valid (diawali https://).', 'warning');
+          el.inputListingUrl.focus();
+          return;
+        }
+
         const category = getActiveCategory();
         state.category = category;
-        setButtonLoading(el.btnRunAgent1, true, 'Meriset Tren Etsy...');
+        state.listingUrl = listingUrl;
+        setButtonLoading(el.btnRunAgent1, true, 'Menganalisis URL...');
 
         try {
-          let etsyContext = '';
-          const liveListings = await fetchEtsyLiveListings(category);
-          if (liveListings && liveListings.length > 0) {
-            etsyContext = '\nData Listing Aktif langsung dari Etsy Open API v3:\n' +
-              liveListings.slice(0, 8).map((item, idx) =>
-                (idx + 1) + '. Title: "' + item.title + '" | Tags: ' + (item.tags || []).slice(0, 6).join(', ')
-              ).join('\n');
+          let listingContext = '';
+          let sourceBadge = '';
+          const fetched = await fetchListingByUrl(listingUrl);
+          if (fetched && fetched.listing) {
+            const item = fetched.listing;
+            sourceBadge = fetched.source === 'etsy_api' ? ' • Etsy API' : ' • Metadata URL';
+            listingContext = [
+              '',
+              'Data yang berhasil diambil dari URL:',
+              '- Judul: ' + (item.title || '-'),
+              '- Deskripsi: ' + (item.description || '-'),
+              item.tags && item.tags.length ? ('- Tags: ' + item.tags.join(', ')) : ''
+            ].filter(Boolean).join('\n');
           }
 
           const prompt1 = [
-            'Kamu adalah Agent 1: Etsy Trend Researcher.',
-            'Gunakan Google Search' + (etsyContext ? ' dan data listing Etsy aktif di bawah ini' : '') + ' untuk meriset tren desain undangan digital yang sedang laris di Etsy pada tahun ini untuk kategori: "' + category + '".',
-            etsyContext,
+            'Kamu adalah Agent 1: Listing & Product URL Analyzer untuk desain undangan digital Etsy.',
+            'Analisis URL produk atau listing berikut: ' + listingUrl,
+            'Kategori katalog: "' + category + '".',
+            listingContext,
+            'Jika data halaman belum lengkap, gunakan Google Search untuk mengenali konteks produk/listing dari URL tersebut.',
             'ATURAN FILTER HAK CIPTA KETAT (WAJIB):',
-            '- Saring dan BUANG semua tren, tema, atau kata kunci yang mengandung merek dagang terdaftar (trademark), karakter kartun/anime/film berhak cipta (misalnya Disney, Marvel, Barbie, Sanrio, Pokemon, Harry Potter, dll), nama artis/band, atau IP berlisensi.',
-            '- Hanya tampilkan tren estetika, palet warna, tipografi, dan motif umum yang 100% aman dari pelanggaran hak cipta di Etsy.',
-            'Berikan ringkasan terstruktur dalam Bahasa Indonesia (maksimal 5 poin tren utama + kata kunci visual yang aman).'
+            '- Identifikasi namun SARING dan BUANG semua merek dagang terdaftar (trademark), karakter kartun/anime/film berhak cipta (misalnya Disney, Marvel, Barbie, Sanrio, Pokemon, Harry Potter, dll), nama artis/band, atau IP berlisensi.',
+            '- Ubah inspirasinya menjadi konsep estetika, palet warna, tipografi, komposisi, dan motif umum yang 100% aman dari pelanggaran hak cipta untuk dijual di Etsy.',
+            'Berikan ringkasan analisis terstruktur dalam Bahasa Indonesia (maksimal 5 poin inti: tema utama, gaya visual, target audiens, palet/tipografi, dan catatan bebas hak cipta).'
           ].join('\n');
 
           const result = await callGeminiText(prompt1, { useSearch: true, temperature: 0.4 });
           state.trendSummary = result.text;
 
-          el.agent1CategoryPill.textContent = category + (liveListings ? ' • Etsy API Aktif' : '');
+          el.agent1CategoryPill.textContent = category + sourceBadge;
           el.agent1Summary.textContent = result.text;
           el.agent1Output.hidden = false;
 
-          // Render Grounding Sources
+          // Render Grounding Sources + Input URL
           el.agent1SourcesList.innerHTML = '';
+          const inputLink = document.createElement('a');
+          inputLink.href = listingUrl;
+          inputLink.target = '_blank';
+          inputLink.rel = 'noopener noreferrer';
+          inputLink.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full border border-light-primary bg-light-surface-container-lowest text-body-sm text-light-primary hover:underline';
+          inputLink.textContent = 'URL Listing Sumber';
+          el.agent1SourcesList.appendChild(inputLink);
+
           const webSources = (result.groundingChunks || []).filter(c => c.web && c.web.uri);
-          if (webSources.length > 0) {
-            webSources.slice(0, 5).forEach(chunk => {
-              const a = document.createElement('a');
-              a.href = chunk.web.uri;
-              a.target = '_blank';
-              a.rel = 'noopener noreferrer';
-              a.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-tertiary hover:underline';
-              a.textContent = chunk.web.title || chunk.web.uri;
-              el.agent1SourcesList.appendChild(a);
-            });
-            el.agent1Sources.hidden = false;
-          } else {
-            el.agent1Sources.hidden = true;
-          }
+          webSources.slice(0, 4).forEach(chunk => {
+            const a = document.createElement('a');
+            a.href = chunk.web.uri;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-tertiary hover:underline';
+            a.textContent = chunk.web.title || chunk.web.uri;
+            el.agent1SourcesList.appendChild(a);
+          });
+          el.agent1Sources.hidden = false;
 
           activateStep(2);
-          showToast('Riset Agent 1 selesai. Agent 2 sedang menyusun 3 konsep gaya...', 'info');
+          showToast('Analisis URL selesai. Agent 2 sedang menyusun 3 konsep gaya...', 'info');
           await runAgent2();
         } catch (err) {
-          showToast(err.message || 'Gagal menjalankan Agent 1.', 'error');
+          showToast(err.message || 'Gagal menganalisis URL listing.', 'error');
         } finally {
           setButtonLoading(el.btnRunAgent1, false);
         }
